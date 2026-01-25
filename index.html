@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Meeting Notes Summarizer</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+   
+  </head>
+  <body>
+    <div class="container">
+      <h1>AI Meeting Notes Summarizer</h1>
+
+      <!-- Upload Section -->
+      <div class="section">
+        <label>1. Upload Meeting Transcript</label>
+        <div class="file-upload" id="file-upload">
+          <p>
+            Drag and drop a text file here or
+            <a href="#" id="browse-link">browse to upload</a>
+          </p>
+          <input type="file" id="file-input" accept=".txt,.md" />
+        </div>
+        <textarea
+          id="transcript"
+          placeholder="Or paste your meeting transcript here..."
+        ></textarea>
+      </div>
+
+      <!-- Custom Prompt Section -->
+      <div class="section">
+        <label for="custom-prompt">2. Custom Instructions (Optional)</label>
+        <textarea
+          id="custom-prompt"
+          placeholder="Enter custom instructions for the AI (e.g., 'Summarize in bullet points for executives' or 'Highlight only action items')"
+        ></textarea>
+
+        <div class="sample-prompts">
+          <h4>Sample Prompts (click to use):</h4>
+          <div class="sample-prompt">
+            Summarize in bullet points for executives
+          </div>
+          <div class="sample-prompt">
+            Extract only action items and deadlines
+          </div>
+          <div class="sample-prompt">
+            Create a brief summary with key decisions made
+          </div>
+          <div class="sample-prompt">
+            List main discussion points and next steps
+          </div>
+          <div class="sample-prompt">
+            Generate a summary focusing on technical requirements
+          </div>
+        </div>
+      </div>
+
+      <!-- Generate Button -->
+      <div class="section">
+        <button id="generate-btn"> Generate Summary</button>
+        <div class="loading" id="loading">Generating summary...</div>
+        <div class="error" id="error"></div>
+      </div>
+
+      <!-- Summary Section -->
+      <div class="summary-section" id="summary-section">
+        <label for="generated-summary">3. Generated Summary (Editable)</label>
+        <textarea id="generated-summary" rows="10"></textarea>
+
+        <button id="share-btn">Share via Email</button>
+
+        <!-- Email Section -->
+        <div class="email-section" id="email-section">
+          <h3>Share Summary</h3>
+          <label for="recipient-emails"
+            >Recipient Email Addresses (comma-separated):</label
+          >
+          <input
+            type="text"
+            id="recipient-emails"
+            placeholder="john@example.com, jane@example.com"
+          />
+
+          <label for="email-subject">Subject:</label>
+          <input type="text" id="email-subject" value="Meeting Summary" />
+
+          <button id="send-email-btn">Send Email</button>
+          <div class="success" id="email-success"></div>
+          <div class="error" id="email-error"></div>
+        </div>
+      </div>
+    </div>
+<script src="index.js"></script>
+     </body>
+</html>
